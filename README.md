@@ -1,5 +1,7 @@
 # Segregatornia – wersja deweloperska
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Segregatornia na CappySoft.pl](https://cappysoft.pl/2026/11/08/segregatornia/)
+
 Edukacyjna gra planszowa o segregacji odpadów, tworzywach sztucznych i gospodarce o obiegu zamkniętym (PL/EN, motyw jasny/ciemny).
 Czysty HTML + CSS + JavaScript – **bez frameworków, bez kompilacji, bez zależności**.
 
