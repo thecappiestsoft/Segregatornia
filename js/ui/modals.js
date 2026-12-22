@@ -19,7 +19,7 @@ function showRules(){
   <h3>${tr('rulesFieldsH')}</h3>
   <div class="legend">${['start','w','control','haz','life','q','jam','express'].map(f=>`<div class="lg">${sw(f,FSYM[f])}${F[f]}</div>`).join('')}</div>
   <h3>${tr('rulesPtsH')}</h3>
-  <ul>${tr('rulesPts',PTS).map(l=>`<li>${l}</li>`).join('')}</ul>
+  <ul>${[...tr('rulesPts',PTS),tr('rRules',PTS.vote)].map(l=>`<li>${l}</li>`).join('')}</ul>
   <h3>${tr('rulesBinsH')}</h3>
   <p style="display:flex;flex-wrap:wrap;gap:6px">${BIN_ORDER.map(binChip).join('')}</p>
   <p class="est">${tr('rulesNote')}</p>`);

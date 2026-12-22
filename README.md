@@ -32,7 +32,8 @@ segregatornia/
 │   ├── 07-end.css             # ekran końcowy, tabele
 │   ├── 08-modal.css           # okna modalne, toast
 │   ├── 09-toggles-footer.css  # przełączniki PL/EN i motywu, stopka
-│   └── 10-responsive.css      # media queries, reduced-motion
+│   ├── 10-responsive.css      # media queries, reduced-motion
+│   └── 11-room.css            # telefony drużyn
 └── js/
     ├── config/settings.js     # język i motyw (localStorage)
     ├── data/                  # ← TREŚCI EDUKACYJNE (najczęściej edytowane)
@@ -53,9 +54,24 @@ segregatornia/
     │   ├── setup-screen.js    # ekran startowy
     │   ├── game-screen.js     # ekran gry
     │   ├── end-screen.js      # ekran końcowy
-    │   └── modals.js          # zasady, potwierdzenie wyjścia
+    │   ├── modals.js          # zasady, potwierdzenie wyjścia
+    │   └── room.js            # telefony drużyn (moduł połączenia: core/kapi-room.js)
     └── main.js                # start aplikacji (ładowany jako ostatni)
 ```
+
+## Telefony drużyn (dodatek)
+
+Bez pokoju gra działa jak zawsze, także offline. **Ustawienia → Telefony drużyn → Otwórz pokój:** uczniowie dołączają kodem albo QR i wybierają drużynę.
+
+- Na każde pytanie i wybór pojemnika odpowiada cała klasa naraz (45 s, można dodać 15 s albo zakończyć wcześniej).
+- W turze liczy się **najczęstsza odpowiedź drużyny, która ma kolejkę**. Przy remisie lub braku odpowiedzi drużyna wybiera na wspólnym ekranie.
+- Pozostałe drużyny dostają +1 za kartę, przy której dobrze odpowiedziały na wszystkie pytania, i +1 na kontroli za dobry pojemnik.
+- Czy pojemnik był dobry, wychodzi dopiero na Kontroli sortowni. Każdy telefon pokazuje wtedy własne pomyłki z wyjaśnieniem.
+- Odświeżenie strony nie kasuje pokoju, gry ani oddanych głosów.
+
+Potrzebny jest internet, a karta z grą musi być otwarta. Treść jest szyfrowana i idzie przez publiczne przekaźniki albo bezpośrednio; przekaźniki widzą adresy IP i godziny. Bez kont i nazwisk, pseudonimy są losowane. Nie sprawdzono na prawdziwych telefonach, w Safari ani w sieci szkolnej.
+
+Testy (Chrome lub Edge, bez internetu): `node tools/room-test.js`
 
 ## Ważne zasady
 

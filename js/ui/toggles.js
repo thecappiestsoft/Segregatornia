@@ -28,5 +28,5 @@ function setLang(l){
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(b) setLang(b.dataset.lang); });
 function topBar(btns){
   return `<div class="top"><div class="logo"><span class="tag stripes"></span>Segregatornia</div>
-    <div class="top-actions">${themeToggle()}${langToggle()}${btns}</div></div>`;
+    <div class="top-actions">${themeToggle()}${langToggle()}${Room.chipHTML()}${btns}</div></div>`;
 }

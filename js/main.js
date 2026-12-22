@@ -10,3 +10,4 @@ function start(data){
 }
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(!THEME) document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.themeSet===effTheme()))); }); }catch(e){}
 start({});
+Room.boot();

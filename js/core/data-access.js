@@ -16,5 +16,5 @@ const pn = i => S.players[i].name;
 const FIELDS = ['start','w','w','life','w','q','w','control','w','haz','w','jam','w','life','w','q','w','express','w','haz','w','control','w','life','w','q','jam','w'];
 const FSYM = {start:'▶',w:'›',life:'♻︎',q:'?',control:'✓',haz:'⚠︎',jam:'−3',express:'+2'};
 const COLORS = ['#E4572E','#1F8FD1','#8E5BD8','#14A37F','#E0479E','#B8941C'];
-const PTS = {binOk:2,binBad:-2,binBadJr:-1,mat:1,poly:1,metal:1,harm:1,bonus:1,pool:2,life:1,loop:1,master:3};
+const PTS = {binOk:2,binBad:-2,binBadJr:-1,mat:1,poly:1,metal:1,harm:1,bonus:1,pool:2,life:1,loop:1,master:3,vote:1};
 const SAVE_KEY = 'segregatornia-v2';

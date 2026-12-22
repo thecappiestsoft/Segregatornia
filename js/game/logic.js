@@ -88,8 +88,9 @@ function runControl(){
       const c = CARDS[e.c]; const ok = c.bin===k;
       const pts = ok?PTS.binOk:(S.mode==='jr'?PTS.binBadJr:PTS.binBad);
       const pl = S.players[e.p]; pl.score+=pts;
+      (e.v||[]).forEach(i=>{ S.players[i].score+=PTS.vote; }); // dobre głosy innych drużyn z telefonów
       if(ok) pl.st.ok++; else { pl.st.bad++; if(!pl.wrong.includes(e.c)) pl.wrong.push(e.c); }
-      res.push({c:e.c,p:e.p,b:k,ok,pts});
+      res.push({c:e.c,p:e.p,b:k,ok,pts,v:e.v});
     });
     S.bins[k]=[];
   });
@@ -106,10 +107,10 @@ function answer(key, idx){
   save(); renderScores(); renderPanel();
   const nb = $('#b-next'); if(nb) nb.focus();
 }
-function nextStep(){ S.turn.si++; save(); renderPanel(); const f=$('#step-focus'); if(f) f.focus(); }
+function nextStep(){ S.turn.si++; if(S.turn.steps[S.turn.si]==='summary') Room.settle(); save(); renderPanel(); const f=$('#step-focus'); if(f) f.focus(); }
 function chooseBin(k){
   const t=S.turn; if(!t||t.steps[t.si]!=='bin'||t.bin) return;
-  t.bin=k; S.bins[k].push({c:t.card,p:S.cur});
+  t.bin=k; S.bins[k].push({c:t.card,p:S.cur,v:t.v});
   log(['bin',S.cur,t.card,k]);
   t.si++; save(); render();
 }
@@ -125,5 +126,5 @@ function finish(){
   const max = Math.max(...S.players.map(p=>p.life.length));
   const masters = max>0 ? S.players.map((p,i)=>p.life.length===max?i:-1).filter(i=>i>=0) : [];
   masters.forEach(i=>S.players[i].score+=PTS.master);
-  S.final = {ctl, masters}; S.screen='end'; clearSave(); render(); window.scrollTo(0,0);
+  S.final = {ctl, masters}; S.screen='end'; clearSave(); Room.control(ctl,'final'); render(); window.scrollTo(0,0);
 }

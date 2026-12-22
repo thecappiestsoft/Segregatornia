@@ -19,7 +19,7 @@ function renderSetup(){
       <span class="lbl">${tr('lblPlayers')}</span>
       <div class="seg" id="seg-n">${[2,3,4,5,6].map(n=>`<button aria-pressed="${n===setup.n}" data-n="${n}">${n}</button>`).join('')}</div>
       <span class="lbl">${tr('lblNames')}</span>
-      <div class="names">${Array.from({length:setup.n},(_,i)=>`<label class="name-row"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" maxlength="18" value="${esc(setup.names[i]||'')}" placeholder="${esc(tr('team',i+1))}" aria-label="${esc(tr('playerAria',i+1))}"></label>`).join('')}</div>
+      <div class="names">${Array.from({length:setup.n},(_,i)=>`<label class="name-row"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" maxlength="18" value="${esc(setup.names[i]||'')}" placeholder="${esc(tr('team',i+1))}" aria-label="${esc(tr('playerAria',i+1))}"><span data-phones="${i}"></span></label>`).join('')}</div>
       <span class="lbl">${tr('lblLevel')}</span>
       <div class="seg" id="seg-mode">
         <button data-m="std" aria-pressed="${setup.mode==='std'}">${tr('modeStd')}</button>
@@ -39,11 +39,14 @@ function renderSetup(){
       <span class="lbl" style="margin-top:18px">${tr('codesLbl')}</span>
       <div class="codes-strip">${POLY_ABBR.map((p,i)=>`<span class="code-pill">${tri(i+1,30)}${p}</span>`).join('')}</div>
     </section>
+    ${Room.card()}
   </div>`;
   $('#seg-n').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; syncNames(); setup.n=+b.dataset.n; renderSetup(); };
   $('#seg-mode').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; syncNames(); setup.mode=b.dataset.m; if(setup.mode==='jr') setup.hazard=false; renderSetup(); };
   $('#seg-r').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; syncNames(); setup.rounds=+b.dataset.r; renderSetup(); };
   $('#haz').onchange = e=>{ setup.hazard=e.target.checked; };
+  Room.sync();
+  $('#seg-n').closest('section').querySelector('.names').onchange = ()=>{ syncNames(); Room.sync(); };
   $('#b-rules').onclick = showRules;
   $('#b-start').onclick = ()=>{ syncNames(); newGame(); };
   if(saved) $('#b-resume').onclick = ()=>{ S=saved; if(S.phase==='moving'){S.phase='idle';S.turn=null;} render(); };

@@ -22,6 +22,7 @@ function render(){
   </div>`;
   $('#b-rules').onclick = showRules;
   $('#b-quit').onclick = confirmQuit;
+  Room.sync();
   renderScores(); renderBoard(); renderPanel();
 }
 function renderScores(){
@@ -77,7 +78,7 @@ function renderPanel(){
   renderScores();
   if(S.phase!=='turn'){
     st.innerHTML = `<div class="card empty"><div class="art" aria-hidden="true">${S.phase==='moving'?'⏳':'🎲'}</div><div><div class="kind">${tr('station')}</div><h3>${S.phase==='moving'?tr('moving'):tr('waiting')}</h3><p>${S.phase==='moving'?tr('movingTxt'):esc(tr('idleTxt',P().name))}</p></div></div>`;
-    renderBins(false); return;
+    renderBins(false); Room.panel(); return;
   }
   const t=S.turn, step=t.steps[t.si];
   let top = '';
@@ -99,7 +100,7 @@ function renderPanel(){
     const nxt = (S.cur+1>=S.players.length && S.round>=S.rounds) ? null : S.players[(S.cur+1)%S.players.length];
     body = `<div class="step"><h4 tabindex="-1" id="step-focus">${esc(tr('turnEnd',P().name))}</h4>
       <p class="hint">${t.bin?esc(tr('waitsIn',bn(t.bin))):''}</p>
-      <div class="gain mono" style="color:${t.gain>=0?'var(--good)':'var(--bad)'}">${sgn(t.gain)} ${tr('pts')}</div>
+      <div class="gain mono" style="color:${t.gain>=0?'var(--good)':'var(--bad)'}">${sgn(t.gain)} ${tr('pts')}</div>${Room.summary()}
       <div class="next-row"><button class="btn-main" id="b-end">${nxt?esc(tr('passTo',nxt.name)):tr('finalCtl')}</button></div></div>`;
   }
   st.innerHTML = top + body;
@@ -107,6 +108,7 @@ function renderPanel(){
   const nb=$('#b-next'); if(nb) nb.onclick = nextStep;
   const eb=$('#b-end'); if(eb) eb.onclick = endTurn;
   st.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>answer(step, +b.dataset.ans));
+  Room.panel();
 }
 function nextBtn(){ return `<div class="next-row"><button class="btn-main" id="b-next">${tr('next')}</button></div>`; }
 function quizHTML(key){
@@ -133,7 +135,7 @@ function controlHTML(ctl, title, sub){
   const okN = ctl.filter(r=>r.ok).length;
   const rows = [...ctl].sort((a,b)=>a.ok-b.ok).map(r=>{ const c=C(r.c);
     return `<div class="ctl-row ${r.ok?'':'no'}"><span class="e" aria-hidden="true">${c.icon}</span>
-      <div class="t"><b>${esc(c.name)}</b><small>${pChip(r.p)} → ${binChip(r.b)} ${r.ok?'':` · ${tr('correctly')}: ${binChip(c.bin)}`}</small>${r.ok?'':`<p>${esc(c.why)}</p>`}</div>
+      <div class="t"><b>${esc(c.name)}</b><small>${pChip(r.p)} → ${binChip(r.b)} ${r.ok?'':` · ${tr('correctly')}: ${binChip(c.bin)}`}</small>${r.ok?'':`<p>${esc(c.why)}</p>`}${r.v&&r.v.length?`<span class="ctl-votes">${tr('rVoted')}: ${r.v.map(pChip).join(' ')} +${PTS.vote}</span>`:''}</div>
       <span class="p ${r.pts>0?'plus':'minus'}">${sgn(r.pts)}</span></div>`; }).join('');
   return `<div class="big-banner"><h4>${title}</h4><p>${sub} ${tr('ctlOk',okN,ctl.length)}</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px 14px">${S.players.map((p,i)=>ctl.some(r=>r.p===i)?`<span>${pChip(i)} <b class="mono">${sgn(sums[i])}</b></span>`:'').join('')}</div>
