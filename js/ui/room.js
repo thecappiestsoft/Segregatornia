@@ -1,7 +1,7 @@
 /**
  * Segregatornia – Telefony drużyn (dodatek). Na pytania i wybór pojemnika odpowiada cała klasa naraz.
  * W turze liczy się najczęstsza odpowiedź drużyny, która ma kolejkę; pozostałe drużyny zbierają punkty dodatkowe (PTS.vote).
- * Bez pokoju gra działa jak dotąd. Połączenie: js/core/kapi-room.js (kopia modułu KapiRoom, nie zmieniać tutaj).
+ * Bez pokoju gra działa jak dotąd. Połączenie: js/core/kapi-room.js (kopia modułu CappyRoom, nie zmieniać tutaj).
  */
 Object.assign(UI.pl,{
   rTitle:'Telefony drużyn', rOpen:'Otwórz pokój', rHave:'Mam kod pokoju', rShow:'Pokaż kod', rShuffle:'Rozlosuj drużyny',
@@ -38,7 +38,7 @@ Object.assign(UI.en,{
   rLost:'Connection lost, reconnecting…', rOver:'The room is closed', rLeave:'Leave the room', rBack:'Back to the game'
 });
 const Room = (()=>{
-  const KR = window.KapiRoom, SECS = 45, QUIZ = ['material','polymer','metal','harm','bonus','pool'];
+  const KR = window.CappyRoom, SECS = 45, QUIZ = ['material','polymer','metal','harm','bonus','pool'];
   let host=null, guest=null, timer=0, sent='', ctlN=0;
   function opts(){
     const q=new URLSearchParams(location.search), o={app:'segregatornia',lang:LANG,nicks:'generated'};
