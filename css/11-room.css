@@ -45,3 +45,16 @@ body.is-guest>:not(#guest):not(.toast){display:none!important}
 .g-bins .bchip{display:grid;place-items:center;text-align:center;width:100%;height:100%;min-height:62px;border-radius:12px;font-size:16px;padding:8px}
 .g-check{margin:18px 0}
 .g-err{color:var(--bad);font-weight:600}
+/* niski telefon: karta, pytanie i wszystkie pojemniki na jednym ekranie */
+@media (max-height:760px){
+  .g-top{padding:9px 16px}
+  #guest main{padding:10px 14px}
+  #guest h1{font-size:18px;margin-bottom:8px}
+  .g-turn{margin-bottom:8px}
+  .g-card{margin-bottom:8px;padding:5px 12px}
+  .g-card>span{font-size:30px}
+  .g-bins{gap:7px}
+  .g-bins .g-ans{min-height:50px}
+  .g-bins .bchip{min-height:50px;padding:4px 8px}
+  #guest footer{padding:6px 14px 8px}
+}
